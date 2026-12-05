@@ -1,0 +1,19 @@
+{
+  "title": "Domino Dynasty",
+  "hintAim": "Drag to aim and release to flick. Arrows and the buttons aim. Space flicks.",
+  "hintFall": "The line is falling.",
+  "hintHold": "Dominoes down",
+  "hintResult": "Round over.",
+  "score": "Down",
+  "best": "Best",
+  "flicks": "Flicks",
+  "power": "Power",
+  "left": "Left",
+  "right": "Right",
+  "soft": "Soft",
+  "hard": "Hard",
+  "flick": "Flick",
+  "reset": "Reset",
+  "likely": "Likely",
+  "none": "No tip"
+}
