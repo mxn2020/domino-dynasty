@@ -20,22 +20,24 @@
 
 html, body {
   margin: 0;
+  width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   touch-action: none;
   user-select: none;
-  background: var(--brand-bg);
+  background: #16324f;
 }
 
 #view {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100dvh;
   display: block;
 }
 
-#top, #bar, #hint, #toast {
+#top, #bar, #hint {
   position: fixed;
   z-index: 2;
   pointer-events: none;
@@ -47,23 +49,32 @@ html, body {
   right: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px;
-  padding-top: calc(8px + env(safe-area-inset-top));
+  gap: 6px;
+  padding: 6px;
+  padding-top: calc(6px + env(safe-area-inset-top));
 }
 
-#top span, #bar button {
+#top span, #top button, #bar button, .card button {
   pointer-events: auto;
-  min-height: 44px;
-  min-width: 44px;
 }
 
 #top span {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
-  border-radius: 12px;
-  padding: 8px 12px;
-  font-size: 14px;
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+#mute {
+  min-height: 44px;
+  min-width: 44px;
+  width: auto;
+  padding: 6px 10px;
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  border: 1px solid var(--brand-border);
 }
 
 #bar {
@@ -72,9 +83,9 @@ html, body {
   bottom: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 8px;
-  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  gap: 6px;
+  padding: 6px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
 }
 
 button {
@@ -86,32 +97,57 @@ button {
   padding: 8px 4px;
   min-height: 44px;
   width: 100%;
-  touch-action: none;
+  touch-action: manipulation;
 }
 
 #hard, #flick { background: var(--brand-accent); color: var(--brand-on-accent); }
 #reset { background: var(--brand-danger); }
 button:disabled { opacity: 0.45; }
 
-#hint, #toast {
+#hint {
   left: 50%;
+  bottom: calc(112px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   max-width: calc(100% - 24px);
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: 12px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   margin: 0;
   text-align: center;
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 13px;
+  line-height: 1.3;
 }
 
-#hint { top: 112px; }
-#toast { bottom: 132px; }
-#toast[hidden] { display: none; }
+#hint[hidden] { display: none; }
+
+.card {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  top: calc(58px + env(safe-area-inset-top));
+  transform: translateX(-50%);
+  width: min(260px, calc(100vw - 28px));
+  max-height: 42vh;
+  overflow: auto;
+  background: var(--brand-surface);
+  color: var(--brand-text);
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 24px rgba(18, 26, 43, 0.18);
+}
+
+.card[hidden] { display: none; }
+.card h2 { margin: 0 0 4px; font-size: 16px; }
+.card p, .card li { margin: 0; color: var(--brand-muted); font-size: 13px; }
+.card ol { margin: 6px 0 8px; padding-left: 18px; }
+.card li + li { margin-top: 2px; }
+.card .row { display: flex; gap: 8px; margin-top: 8px; }
+.card button { width: auto; flex: 1; }
 
 @media (min-width: 720px) {
   #bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  #hint { top: 64px; }
+  #hint { bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .card { top: calc(52px + env(safe-area-inset-top)); }
 }

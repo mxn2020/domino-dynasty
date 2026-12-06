@@ -1,0 +1,18 @@
+{
+  "coinsPerDomino": 1,
+  "starBonus": [0, 2, 5, 10],
+  "levels": [
+    {"id":1,"count":6,"flicks":4,"spacingMilli":420,"curveMilli":0,"shape":0,"star1":3,"star2":5,"star3":6,"baseSpeedMilli":5000,"speedLossMilli":400,"minSpeedMilli":700,"yawMaxMilli":650,"tipPowerMilli":300,"halfWidthMilli":150,"startPowerMilli":850,"lateralMilli":80},
+    {"id":2,"count":8,"flicks":3,"spacingMilli":380,"curveMilli":0,"shape":0,"star1":4,"star2":6,"star3":8,"baseSpeedMilli":5200,"speedLossMilli":450,"minSpeedMilli":800,"yawMaxMilli":750,"tipPowerMilli":340,"halfWidthMilli":140,"startPowerMilli":800,"lateralMilli":90},
+    {"id":3,"count":8,"flicks":3,"spacingMilli":380,"curveMilli":180,"shape":1,"star1":4,"star2":6,"star3":8,"baseSpeedMilli":5400,"speedLossMilli":500,"minSpeedMilli":850,"yawMaxMilli":750,"tipPowerMilli":360,"halfWidthMilli":140,"startPowerMilli":750,"lateralMilli":90},
+    {"id":4,"count":9,"flicks":3,"spacingMilli":360,"curveMilli":0,"shape":0,"star1":5,"star2":7,"star3":9,"baseSpeedMilli":5600,"speedLossMilli":480,"minSpeedMilli":800,"yawMaxMilli":780,"tipPowerMilli":360,"halfWidthMilli":130,"startPowerMilli":750,"lateralMilli":90},
+    {"id":5,"count":10,"flicks":3,"spacingMilli":360,"curveMilli":140,"shape":2,"star1":6,"star2":8,"star3":10,"baseSpeedMilli":6200,"speedLossMilli":500,"minSpeedMilli":850,"yawMaxMilli":780,"tipPowerMilli":380,"halfWidthMilli":130,"startPowerMilli":720,"lateralMilli":90},
+    {"id":6,"count":10,"flicks":3,"spacingMilli":350,"curveMilli":220,"shape":1,"star1":6,"star2":8,"star3":10,"baseSpeedMilli":6400,"speedLossMilli":520,"minSpeedMilli":900,"yawMaxMilli":800,"tipPowerMilli":380,"halfWidthMilli":120,"startPowerMilli":720,"lateralMilli":90},
+    {"id":7,"count":12,"flicks":2,"spacingMilli":340,"curveMilli":0,"shape":0,"star1":7,"star2":10,"star3":12,"baseSpeedMilli":7000,"speedLossMilli":480,"minSpeedMilli":900,"yawMaxMilli":800,"tipPowerMilli":400,"halfWidthMilli":120,"startPowerMilli":700,"lateralMilli":80},
+    {"id":8,"count":12,"flicks":2,"spacingMilli":340,"curveMilli":160,"shape":2,"star1":8,"star2":10,"star3":12,"baseSpeedMilli":7200,"speedLossMilli":500,"minSpeedMilli":900,"yawMaxMilli":800,"tipPowerMilli":400,"halfWidthMilli":120,"startPowerMilli":700,"lateralMilli":80},
+    {"id":9,"count":14,"flicks":2,"spacingMilli":330,"curveMilli":240,"shape":1,"star1":8,"star2":11,"star3":14,"baseSpeedMilli":7800,"speedLossMilli":480,"minSpeedMilli":900,"yawMaxMilli":820,"tipPowerMilli":400,"halfWidthMilli":110,"startPowerMilli":700,"lateralMilli":80},
+    {"id":10,"count":14,"flicks":2,"spacingMilli":320,"curveMilli":0,"shape":0,"star1":9,"star2":12,"star3":14,"baseSpeedMilli":8000,"speedLossMilli":500,"minSpeedMilli":950,"yawMaxMilli":820,"tipPowerMilli":420,"halfWidthMilli":110,"startPowerMilli":680,"lateralMilli":70},
+    {"id":11,"count":16,"flicks":2,"spacingMilli":310,"curveMilli":180,"shape":2,"star1":10,"star2":13,"star3":16,"baseSpeedMilli":8800,"speedLossMilli":480,"minSpeedMilli":900,"yawMaxMilli":840,"tipPowerMilli":420,"halfWidthMilli":110,"startPowerMilli":680,"lateralMilli":70},
+    {"id":12,"count":16,"flicks":2,"spacingMilli":300,"curveMilli":260,"shape":1,"star1":12,"star2":14,"star3":16,"baseSpeedMilli":9000,"speedLossMilli":500,"minSpeedMilli":950,"yawMaxMilli":840,"tipPowerMilli":440,"halfWidthMilli":100,"startPowerMilli":680,"lateralMilli":70}
+  ]
+}

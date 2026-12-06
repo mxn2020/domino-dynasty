@@ -4,7 +4,7 @@ import type { Round, SaveData } from "./types";
 const KEY = "domino-dynasty";
 
 function fresh(): SaveData {
-  return { version: SAVE_VERSION, best: 0, rounds: 0 };
+  return { version: SAVE_VERSION, best: 0, rounds: 0, muted: false };
 }
 
 export function loadSave(): SaveData {
@@ -14,13 +14,15 @@ export function loadSave(): SaveData {
       return fresh();
     }
     const data = JSON.parse(raw) as Partial<SaveData>;
-    if (data.version !== SAVE_VERSION) {
-      return fresh();
-    }
     if (typeof data.best !== "number" || typeof data.rounds !== "number") {
       return fresh();
     }
-    return { version: SAVE_VERSION, best: data.best, rounds: data.rounds };
+    return {
+      version: SAVE_VERSION,
+      best: data.best,
+      rounds: data.rounds,
+      muted: data.muted === true,
+    };
   } catch {
     return fresh();
   }
@@ -50,4 +52,14 @@ export function remember(save: SaveData, round: Round, countRound: boolean): voi
   } catch {
     save.version = SAVE_VERSION;
   }
+}
+
+export function toggleMuted(save: SaveData): boolean {
+  save.muted = !save.muted;
+  try {
+    writeSave(save);
+  } catch {
+    save.version = SAVE_VERSION;
+  }
+  return save.muted;
 }
