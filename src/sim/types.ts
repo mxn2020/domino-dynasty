@@ -1,6 +1,6 @@
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
-export type Phase = "aim" | "fall" | "hold" | "result";
+export type Phase = "gate" | "aim" | "fall" | "hold" | "result";
 
 export interface Domino {
   angle: number;
@@ -8,6 +8,15 @@ export interface Domino {
   lateral: number;
   down: boolean;
   tipped: boolean;
+}
+
+export interface LevelMeta {
+  id: number;
+  star1: number;
+  star2: number;
+  star3: number;
+  curveMilli: number;
+  shape: number;
 }
 
 export interface Round {
@@ -20,6 +29,14 @@ export interface Round {
   hold: number;
   wobble: number;
   committed: boolean;
+  reported: boolean;
+  elapsed: number;
+  levelId: number;
+  star1: number;
+  star2: number;
+  star3: number;
+  curveMilli: number;
+  shape: number;
   dominoes: Domino[];
 }
 
@@ -27,6 +44,7 @@ export interface SaveData {
   version: number;
   best: number;
   rounds: number;
+  muted: boolean;
 }
 
 export interface Colors {
@@ -94,4 +112,20 @@ export interface Texts {
   reset: string;
   likely: string;
   none: string;
+  start: string;
+  retry: string;
+  next: string;
+  level: string;
+  stars: string;
+  goal: string;
+  win: string;
+  lose: string;
+  loseTip: string;
+  coins: string;
+  sound: string;
+  mute: string;
+  how: string;
+  step1: string;
+  step2: string;
+  step3: string;
 }

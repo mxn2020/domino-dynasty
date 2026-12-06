@@ -1,15 +1,29 @@
 import { predictDown } from "../sim/aim";
 import type { Round, SaveData, TableConfig, Texts } from "../sim/types";
 
-export function mountHud(texts: Texts): void {
+let hintPhase = "";
+let hintAt = 0;
+
+export function mountHud(texts: Texts, onMute: () => void): void {
   const top = need("#top");
   top.replaceChildren(
-    chip("title", texts.title),
+    chip("level", texts.level),
     chip("score", texts.score),
     chip("flicks", texts.flicks),
     chip("power", texts.power),
+    chip("likely", texts.likely),
     chip("best", texts.best),
   );
+  const mute = document.createElement("button");
+  mute.id = "mute";
+  mute.type = "button";
+  mute.textContent = texts.sound;
+  mute.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    onMute();
+  });
+  top.append(mute);
   const bar = need("#bar");
   bar.replaceChildren(
     button("left", texts.left),
@@ -21,26 +35,48 @@ export function mountHud(texts: Texts): void {
   );
 }
 
-export function paintHud(round: Round, save: SaveData, config: TableConfig, texts: Texts): void {
+export function paintHud(round: Round, save: SaveData, config: TableConfig, texts: Texts, now: number): void {
+  text("level", `${texts.level} ${round.levelId} · ${texts.goal} ${round.star1}`);
   text("score", `${texts.score} ${round.score}/${config.dominoCount}`);
   text("flicks", `${texts.flicks} ${round.flicksLeft}`);
-  const percent = Math.round(round.power * 100);
-  text("power", `${texts.power} ${percent}%`);
+  text("power", `${texts.power} ${Math.round(round.power * 100)}%`);
   const best = Math.max(save.best, round.bestThisRound);
   text("best", `${texts.best} ${best}`);
-  paintHint(round, save, config, texts);
-  paintToast(round, config, texts);
+  paintLikely(round, config, texts);
+  paintHint(round, texts, now);
+  paintMute(save.muted, texts);
   const aiming = round.phase === "aim";
   setDisabled("left", !aiming);
   setDisabled("right", !aiming);
   setDisabled("soft", !aiming);
   setDisabled("hard", !aiming);
   setDisabled("flick", !aiming);
-  setDisabled("reset", false);
+  setDisabled("reset", round.phase === "gate");
 }
 
-function paintHint(round: Round, save: SaveData, config: TableConfig, texts: Texts): void {
+function paintLikely(round: Round, config: TableConfig, texts: Texts): void {
+  if (round.phase !== "aim") {
+    text("likely", `${texts.likely} —`);
+    return;
+  }
+  const likely = predictDown(round.yaw, round.power, config);
+  text("likely", likely > 0 ? `${texts.likely} ${likely}/${config.dominoCount}` : texts.none);
+}
+
+function paintHint(round: Round, texts: Texts, now: number): void {
   const hint = need("#hint");
+  if (round.phase === "gate" || round.phase === "result") {
+    hint.hidden = true;
+    return;
+  }
+  if (round.phase !== hintPhase) {
+    hintPhase = round.phase;
+    hintAt = now;
+  }
+  hint.hidden = now - hintAt > 5000;
+  if (hint.hidden) {
+    return;
+  }
   if (round.phase === "aim") {
     hint.textContent = texts.hintAim;
     return;
@@ -49,27 +85,13 @@ function paintHint(round: Round, save: SaveData, config: TableConfig, texts: Tex
     hint.textContent = texts.hintFall;
     return;
   }
-  if (round.phase === "hold") {
-    hint.textContent = `${texts.hintHold} ${round.score}/${config.dominoCount}.`;
-    return;
-  }
-  const best = Math.max(save.best, round.bestThisRound);
-  hint.textContent = `${texts.hintResult} ${round.bestThisRound}/${config.dominoCount}. ${texts.best} ${best}.`;
+  hint.textContent = `${texts.hintHold} ${round.score}.`;
 }
 
-function paintToast(round: Round, config: TableConfig, texts: Texts): void {
-  const toast = need("#toast");
-  if (round.phase !== "aim") {
-    toast.hidden = true;
-    return;
-  }
-  const likely = predictDown(round.yaw, round.power, config);
-  toast.hidden = false;
-  if (likely <= 0) {
-    toast.textContent = texts.none;
-    return;
-  }
-  toast.textContent = `${texts.likely} ${likely}/${config.dominoCount}`;
+export function paintMute(muted: boolean, texts: Texts): void {
+  const button = need("#mute");
+  button.textContent = muted ? texts.mute : texts.sound;
+  button.setAttribute("aria-pressed", muted ? "true" : "false");
 }
 
 function chip(id: string, label: string): HTMLSpanElement {

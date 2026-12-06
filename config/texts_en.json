@@ -1,6 +1,6 @@
 {
   "title": "Domino Dynasty",
-  "hintAim": "Drag to aim and release to flick. Arrows and the buttons aim. Space flicks.",
+  "hintAim": "Drag to aim, then flick the first domino.",
   "hintFall": "The line is falling.",
   "hintHold": "Dominoes down",
   "hintResult": "Round over.",
@@ -13,7 +13,23 @@
   "soft": "Soft",
   "hard": "Hard",
   "flick": "Flick",
-  "reset": "Reset",
+  "reset": "Retry",
   "likely": "Likely",
-  "none": "No tip"
+  "none": "No tip",
+  "start": "Start",
+  "retry": "Retry",
+  "next": "Next",
+  "level": "Level",
+  "stars": "Stars",
+  "goal": "Goal",
+  "win": "Chain clear",
+  "lose": "Not enough down",
+  "loseTip": "Aim at the line and use more power.",
+  "coins": "Coins",
+  "sound": "Sound",
+  "mute": "Muted",
+  "how": "How to play",
+  "step1": "Aim with a drag or the buttons.",
+  "step2": "Flick to tip the first domino.",
+  "step3": "Knock down the goal to earn a star."
 }

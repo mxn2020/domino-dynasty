@@ -1,14 +1,28 @@
 import { clamp } from "../sim/heading";
-import { launchFlick, restartRound } from "../sim/round";
+import { launchFlick } from "../sim/round";
 import type { Round, TableConfig } from "../sim/types";
 import { bindDrag, clearDrag } from "./drag";
 
 const held = { left: false, right: false, soft: false, hard: false };
 
-export function bindInput(canvas: HTMLCanvasElement, round: Round, config: TableConfig): void {
-  bindKeys(round, config);
-  bindButtons(round, config);
+export interface PlayActions {
+  start: () => void;
+  retry: () => void;
+  next: () => void;
+}
+
+export function bindInput(canvas: HTMLCanvasElement, round: Round, config: TableConfig, actions: PlayActions): void {
+  bindKeys(round, config, actions);
+  bindButtons(round, config, actions);
   bindDrag(canvas, round, config);
+}
+
+export function releaseHeld(): void {
+  held.left = false;
+  held.right = false;
+  held.soft = false;
+  held.hard = false;
+  clearDrag();
 }
 
 export function stepInput(round: Round, config: TableConfig, dt: number): void {
@@ -48,7 +62,7 @@ function bumpPower(round: Round, config: TableConfig, sign: number): void {
   round.power = clamp(round.power + sign * config.powerStep, config.powerMin, config.powerMax);
 }
 
-function bindKeys(round: Round, config: TableConfig): void {
+function bindKeys(round: Round, config: TableConfig, actions: PlayActions): void {
   window.addEventListener("keydown", (event) => {
     if (event.repeat) {
       return;
@@ -79,11 +93,15 @@ function bindKeys(round: Round, config: TableConfig): void {
     }
     if (event.code === "Space") {
       event.preventDefault();
-      launchFlick(round, config);
+      onSpace(round, config, actions);
       return;
     }
     if (event.code === "KeyR") {
-      restartRound(round, config);
+      actions.retry();
+      return;
+    }
+    if (event.code === "KeyN") {
+      actions.next();
     }
   });
   window.addEventListener("keyup", (event) => {
@@ -101,21 +119,29 @@ function bindKeys(round: Round, config: TableConfig): void {
     }
   });
   window.addEventListener("blur", () => {
-    held.left = false;
-    held.right = false;
-    held.soft = false;
-    held.hard = false;
-    clearDrag();
+    releaseHeld();
   });
 }
 
-function bindButtons(round: Round, config: TableConfig): void {
+function onSpace(round: Round, config: TableConfig, actions: PlayActions): void {
+  if (round.phase === "gate") {
+    actions.start();
+    return;
+  }
+  if (round.phase === "result") {
+    actions.retry();
+    return;
+  }
+  launchFlick(round, config);
+}
+
+function bindButtons(round: Round, config: TableConfig, actions: PlayActions): void {
   holdButton("#left", "left", () => bumpYaw(round, config, -1), round);
   holdButton("#right", "right", () => bumpYaw(round, config, 1), round);
   holdButton("#soft", "soft", () => bumpPower(round, config, -1), round);
   holdButton("#hard", "hard", () => bumpPower(round, config, 1), round);
   tap("#flick", () => launchFlick(round, config));
-  tap("#reset", () => restartRound(round, config));
+  tap("#reset", () => actions.retry());
 }
 
 function holdButton(id: string, key: keyof typeof held, bump: () => void, round: Round): void {

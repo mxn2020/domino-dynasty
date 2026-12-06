@@ -5,15 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build && BUILD_TARGET=cg vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "fast-run": "node tools/fast-run.mjs"
   },
   "dependencies": {
+    "bytebrew-web-sdk": "^1.0.1",
     "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/three": "^0.170.0",
+    "esbuild": "^0.25.0",
     "typescript": "^5.6.3",
     "vite": "^6.0.3"
   }
